@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "judul": "Glossary Istilah C++",
+    "total": 71,
+    "level": [
+      "dasar",
+      "menengah",
+      "lanjutan"
+    ]
+  },
+  "istilah": [
+    {
+      "istilah": "Compiler",
+      "english": "compiler",
+      "level": "dasar",
+      "definisi": "Program yang menerjemahkan kode C++ menjadi bahasa mesin (file executable). Contoh: g++, clang++, MSVC."
+    },
+    {
+      "istilah": "Preprocessor",
+      "english": "preprocessor",
+      "level": "dasar",
+      "definisi": "Tahap sebelum kompilasi yang memproses directive berawalan # (include, define, ifdef)."
+    },
+    {
+      "istilah": "Linker",
+      "english": "linker",
+      "level": "dasar",
+      "definisi": "Tahap menggabungkan object file dan library menjadi satu executable. Error khasnya: 'undefined reference'."
+    },
+    {
+      "istilah": "Variabel",
+      "english": "variable",
+      "level": "dasar",
+      "definisi": "Kotak bernama di memori untuk menyimpan data; punya tipe yang ditentukan saat deklarasi.",
+      "contoh": "int umur = 20;"
+    },
+    {
+      "istilah": "Tipe Data",
+      "english": "data type",
+      "level": "dasar",
+      "definisi": "Jenis data yang bisa disimpan variabel: int, double, char, bool, dsb."
+    },
+    {
+      "istilah": "Operator",
+      "english": "operator",
+      "level": "dasar",
+      "definisi": "Simbol yang melakukan operasi: aritmatika (+ - * / %), logika (&& || !), perbandingan (== != < >)."
+    },
+    {
+      "istilah": "Kontrol Alur",
+      "english": "control flow",
+      "level": "dasar",
+      "definisi": "Cara program mengambil keputusan (if, switch) dan mengulang (for, while, do-while)."
+    },
+    {
+      "istilah": "Fungsi",
+      "english": "function",
+      "level": "dasar",
+      "definisi": "Blok kode bernama yang menerima parameter dan (opsional) mengembalikan nilai; dipanggil berulang."
+    },
+    {
+      "istilah": "Parameter",
+      "english": "parameter",
+      "level": "dasar",
+      "definisi": "Variabel di definisi fungsi; nilai yang dikirim saat pemanggilan disebut argumen."
+    },
+    {
+      "istilah": "Rekursi",
+      "english": "recursion",
+      "level": "dasar",
+      "definisi": "Fungsi yang memanggil dirinya sendiri; wajib punya base case agar tidak stack overflow."
+    },
+    {
+      "istilah": "Scope",
+      "english": "scope",
+      "level": "dasar",
+      "definisi": "Daerah kehidupan variabel: block scope (dalam {}), local scope (dalam fungsi), global scope."
+    },
+    {
+      "istilah": "Pointer",
+      "english": "pointer",
+      "level": "dasar",
+      "definisi": "Variabel yang menyimpan ALAMAT memori variabel lain. Dipakai dengan * (dereference) dan & (ambil alamat).",
+      "contoh": "int* p = &a;"
+    },
+    {
+      "istilah": "Dereference",
+      "english": "dereference",
+      "level": "dasar",
+      "definisi": "Mengambil (atau mengubah) nilai di alamat yang ditunjuk pointer, dengan operator *.",
+      "contoh": "*p = 10;"
+    },
+    {
+      "istilah": "Nullptr",
+      "english": "nullptr",
+      "level": "dasar",
+      "definisi": "Nilai pointer yang berarti 'tidak menunjuk ke mana-mana'. Dereference nullptr = segfault."
+    },
+    {
+      "istilah": "Segfault",
+      "english": "segmentation fault",
+      "level": "dasar",
+      "definisi": "Crash saat program mengakses memori yang bukan miliknya — penyebab klasik: pointer null/wild atau out-of-bounds."
+    },
+    {
+      "istilah": "Reference",
+      "english": "reference",
+      "level": "dasar",
+      "definisi": "Julukan (alias) untuk variabel lain; sekali dibuat selalu terikat ke variabel yang sama; tak perlu dereference."
+    },
+    {
+      "istilah": "Pass by Value",
+      "english": "pass by value",
+      "level": "dasar",
+      "definisi": "Argumen disalin ke parameter — perubahan di fungsi tidak memengaruhi aslinya."
+    },
+    {
+      "istilah": "Pass by Reference",
+      "english": "pass by reference",
+      "level": "dasar",
+      "definisi": "Fungsi menerima alias ke variabel asli — bisa mengubah aslinya; juga hemat untuk data besar (const&)."
+    },
+    {
+      "istilah": "Array",
+      "english": "array",
+      "level": "dasar",
+      "definisi": "Kumpulan elemen bertipe sama berderet di memori, diakses via index mulai 0."
+    },
+    {
+      "istilah": "Out-of-Bounds",
+      "english": "out-of-bounds",
+      "level": "dasar",
+      "definisi": "Mengakses index di luar ukuran array — tidak ditolak compiler, berbahaya secara diam."
+    },
+    {
+      "istilah": "Struct",
+      "english": "struct",
+      "level": "dasar",
+      "definisi": "Tipe data gabungan yang membundel beberapa variabel berhubungan menjadi satu."
+    },
+    {
+      "istilah": "Enum",
+      "english": "enum",
+      "level": "dasar",
+      "definisi": "Tipe yang nilainya terbatas pada daftar konstanta bernama, menggantikan angka ajaib."
+    },
+    {
+      "istilah": "File I/O",
+      "english": "file I/O",
+      "level": "dasar",
+      "definisi": "Membaca/menulis file eksternal via ofstream/ifstream — membuat data persisten."
+    },
+    {
+      "istilah": "Namespace",
+      "english": "namespace",
+      "level": "dasar",
+      "definisi": "Ruang nama untuk mengelompokkan kode dan mencegah tabrakan nama; std:: adalah namespace Standard Library."
+    },
+    {
+      "istilah": "Template",
+      "english": "template",
+      "level": "dasar",
+      "definisi": "Kode 'cetakan' yang bekerja untuk banyak tipe — ditulis sekali, compiler membuat versi per tipe."
+    },
+    {
+      "istilah": "Exception",
+      "english": "exception",
+      "level": "dasar",
+      "definisi": "Mekanisme pelaporan error: throw di fungsi deteksi, catch di tempat penanganan; program tidak crash."
+    },
+    {
+      "istilah": "Macro",
+      "english": "macro",
+      "level": "dasar",
+      "definisi": "Penyuntingan teks oleh preprocessor (#define). Untuk konstanta modern, pakai const/constexpr."
+    },
+    {
+      "istilah": "Class",
+      "english": "class",
+      "level": "menengah",
+      "definisi": "Cetak biru yang menggabungkan data (member) dan perilaku (method); object = hasil jadinya."
+    },
+    {
+      "istilah": "Object",
+      "english": "object",
+      "level": "menengah",
+      "definisi": "Instance dari class — entitas nyata yang menyimpan nilai sendiri dan bisa dipanggil method-nya."
+    },
+    {
+      "istilah": "Encapsulation",
+      "english": "encapsulation",
+      "level": "menengah",
+      "definisi": "Menyembunyikan data (private) dan membuka akses lewat pintu resmi (getter/setter dengan validasi)."
+    },
+    {
+      "istilah": "Constructor",
+      "english": "constructor",
+      "level": "menengah",
+      "definisi": "Method istimewa yang otomatis dipanggil saat object lahir; memastikan object lahir valid."
+    },
+    {
+      "istilah": "Destructor",
+      "english": "destructor",
+      "level": "menengah",
+      "definisi": "Method (~NamaClass) yang otomatis dipanggil saat object hancur; tempat merapikan resource."
+    },
+    {
+      "istilah": "this",
+      "english": "this",
+      "level": "menengah",
+      "definisi": "Pointer ke object pemanggil method; wajib disebut saat parameter bertabrakan dengan nama member."
+    },
+    {
+      "istilah": "Static Member",
+      "english": "static member",
+      "level": "menengah",
+      "definisi": "Data/fungsi milik CLASS (dibagi semua object), bukan milik satu object."
+    },
+    {
+      "istilah": "Friend",
+      "english": "friend",
+      "level": "menengah",
+      "definisi": "Fungsi/class luar yang diberi izin khusus mengakses member private."
+    },
+    {
+      "istilah": "Composition",
+      "english": "composition",
+      "level": "menengah",
+      "definisi": "Relasi 'punya': class memegang object class lain sebagai member (Mahasiswa punya Tanggal)."
+    },
+    {
+      "istilah": "Inheritance",
+      "english": "inheritance",
+      "level": "menengah",
+      "definisi": "Relasi 'adalah': class derived mewarisi member class base (Kucing adalah Hewan)."
+    },
+    {
+      "istilah": "Polymorphism",
+      "english": "polymorphism",
+      "level": "menengah",
+      "definisi": "Satu perintah, perilaku berbeda sesuai object aslinya — bekerja lewat virtual + pointer/reference."
+    },
+    {
+      "istilah": "Virtual Function",
+      "english": "virtual function",
+      "level": "menengah",
+      "definisi": "Method parent yang pemilihan versinya dilakukan saat runtime (dynamic binding)."
+    },
+    {
+      "istilah": "Abstract Class",
+      "english": "abstract class",
+      "level": "menengah",
+      "definisi": "Class dengan pure virtual function (= 0) — tak bisa diinstansiasi, wajib dioverride anaknya."
+    },
+    {
+      "istilah": "Object Slicing",
+      "english": "object slicing",
+      "level": "menengah",
+      "definisi": "Kesalahan menyalin object child ke variabel parent — bagian child terpotong. Akses via pointer/reference."
+    },
+    {
+      "istilah": "RAII",
+      "english": "RAII",
+      "level": "menengah",
+      "definisi": "Resource Acquisition Is Initialization: ambil resource saat lahir, lepas otomatis saat hancur (lewat destructor)."
+    },
+    {
+      "istilah": "Smart Pointer",
+      "english": "smart pointer",
+      "level": "menengah",
+      "definisi": "Pembungkus pointer yang otomatis menghapus memori: unique_ptr (pemilik tunggal), shared_ptr (berbagi)."
+    },
+    {
+      "istilah": "Memory Leak",
+      "english": "memory leak",
+      "level": "menengah",
+      "definisi": "Memori yang dialokasi tapi tak pernah dibebaskan — akibat lupa delete atau exception di tengah jalan."
+    },
+    {
+      "istilah": "STL",
+      "english": "STL",
+      "level": "menengah",
+      "definisi": "Standard Template Library: koleksi container (vector, map, set, stack, queue), iterator, dan algoritma."
+    },
+    {
+      "istilah": "Container",
+      "english": "container",
+      "level": "menengah",
+      "definisi": "Struktur data STL yang menyimpan kumpulan elemen; pilih sesuai pola akses."
+    },
+    {
+      "istilah": "Iterator",
+      "english": "iterator",
+      "level": "menengah",
+      "definisi": "Penunjuk posisi dalam container; dasar dari sort, find, erase. begin() awal, end() satu langkah setelah akhir."
+    },
+    {
+      "istilah": "Operator Overloading",
+      "english": "operator overloading",
+      "level": "menengah",
+      "definisi": "Memberi arti operator (+, ==, <<) untuk tipe buatan sendiri."
+    },
+    {
+      "istilah": "Lambda",
+      "english": "lambda",
+      "level": "menengah",
+      "definisi": "Fungsi tanpa nama yang ditulis di tempat, sering dipakai sebagai comparator.",
+      "contoh": "[](auto& a, auto& b){ return a > b; }"
+    },
+    {
+      "istilah": "Big-O",
+      "english": "Big-O",
+      "level": "lanjutan",
+      "definisi": "Notasi pertumbuhan waktu program terhadap ukuran input n: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)."
+    },
+    {
+      "istilah": "Amortized O(1)",
+      "english": "amortized O(1)",
+      "level": "lanjutan",
+      "definisi": "Kadang mahal (realokasi), tapi rata-rata per operasi tetap konstan — seperti push_back vector."
+    },
+    {
+      "istilah": "Linked List",
+      "english": "linked list",
+      "level": "lanjutan",
+      "definisi": "Deretan node yang saling menaut lewat pointer; sisip/hapus O(1), tak bisa akses by index."
+    },
+    {
+      "istilah": "Node",
+      "english": "node",
+      "level": "lanjutan",
+      "definisi": "Satuan penyimpan linked list/tree: berisi data + pointer ke node lain."
+    },
+    {
+      "istilah": "Head/Tail",
+      "english": "head & tail",
+      "level": "lanjutan",
+      "definisi": "Ujung awal dan akhir linked list/queue. Hati-hati: reset tail saat antrian habis!"
+    },
+    {
+      "istilah": "Traversal",
+      "english": "traversal",
+      "level": "lanjutan",
+      "definisi": "Menjelajah struktur data satu per satu (for cur = head; cur != nullptr; cur = cur->next)."
+    },
+    {
+      "istilah": "LIFO",
+      "english": "LIFO",
+      "level": "lanjutan",
+      "definisi": "Last-In-First-Out: perilaku stack — terakhir masuk, pertama keluar."
+    },
+    {
+      "istilah": "FIFO",
+      "english": "FIFO",
+      "level": "lanjutan",
+      "definisi": "First-In-First-Out: perilaku queue — pertama masuk, pertama keluar."
+    },
+    {
+      "istilah": "Divide and Conquer",
+      "english": "divide and conquer",
+      "level": "lanjutan",
+      "definisi": "Strategi memecah masalah besar jadi kecil (merge sort, quick sort): pecah → selesaikan → gabungkan."
+    },
+    {
+      "istilah": "Stable Sort",
+      "english": "stable sort",
+      "level": "lanjutan",
+      "definisi": "Sorting yang mempertahankan urutan asli elemen bernilai sama."
+    },
+    {
+      "istilah": "Binary Search",
+      "english": "binary search",
+      "level": "lanjutan",
+      "definisi": "Cari dengan memangkas setengah ruang tiap langkah — O(log n), syarat data terurut."
+    },
+    {
+      "istilah": "Binary Search Tree",
+      "english": "binary search tree",
+      "level": "lanjutan",
+      "definisi": "Tree dengan aturan: subtree kiri < node < subtree kanan; inorder traversal = terurut."
+    },
+    {
+      "istilah": "Inorder Traversal",
+      "english": "inorder traversal",
+      "level": "lanjutan",
+      "definisi": "Kunjungi kiri → node → kanan; pada BST menghasilkan nilai terurut naik."
+    },
+    {
+      "istilah": "Self-Balancing Tree",
+      "english": "self-balancing tree",
+      "level": "lanjutan",
+      "definisi": "Tree yang memutar node agar tinggi tetap log n (AVL, Red-Black). Mesin di balik std::map."
+    },
+    {
+      "istilah": "Hash Function",
+      "english": "hash function",
+      "level": "lanjutan",
+      "definisi": "Fungsi mengubah kunci menjadi index penyimpanan; baik = merata & deterministik."
+    },
+    {
+      "istilah": "Collision",
+      "english": "collision",
+      "level": "lanjutan",
+      "definisi": "Dua kunci menghasilkan slot hash sama; ditangani chaining atau open addressing."
+    },
+    {
+      "istilah": "Load Factor",
+      "english": "load factor",
+      "level": "lanjutan",
+      "definisi": "Jumlah elemen ÷ jumlah bucket; hash table resize otomatis bila terlalu penuh (misal > 0.75)."
+    },
+    {
+      "istilah": "Graph",
+      "english": "graph",
+      "level": "lanjutan",
+      "definisi": "Kumpulan vertex dan edge — memodelkan jaringan: peta, sosial media, jalur."
+    },
+    {
+      "istilah": "Vertex & Edge",
+      "english": "vertex & edge",
+      "level": "lanjutan",
+      "definisi": "Vertex = titik (node); edge = jalur penghubung. Bisa berarah (directed) atau dua arah (undirected)."
+    },
+    {
+      "istilah": "Adjacency List",
+      "english": "adjacency list",
+      "level": "lanjutan",
+      "definisi": "Cara menyimpan graph: tiap vertex punya daftar tetangganya (vector<vector<int>>)."
+    },
+    {
+      "istilah": "BFS",
+      "english": "breadth-first search",
+      "level": "lanjutan",
+      "definisi": "Penjelajahan graph melebar per lapisan pakai QUEUE; menemukan jalur terpendek (jumlah edge)."
+    },
+    {
+      "istilah": "DFS",
+      "english": "depth-first search",
+      "level": "lanjutan",
+      "definisi": "Penjelajahan graph menyelam sedalam mungkin pakai REKURSI/stack; untuk deteksi siklus, komponen, backtracking."
+    }
+  ]
+}
