@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "judul": "Sistem Goals & Plan Belajar Bertingkat — Website Belajar C++",
+    "catatan": "Kriteria kelulusan dibaca oleh sistem untuk menampilkan checklist progress di UI."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "nama": "Pemula",
+      "subjudul": "Jalan-jalan pertama di dunia C++",
+      "modul": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "deskripsi": "Mengerti cara kerja compiler, bisa menulis program dengan variabel, tipe data, operator, dan kontrol alur (if/loop).",
+      "estimasiJam": 12,
+      "kriteriaKelulusan": [
+        "Selesaikan membaca Modul 0–4",
+        "Lulus quiz modul dengan nilai >= 80",
+        "Selesaikan 5 soal koding level dasar",
+        "Kumpulkan studi kasus: Kalkulator Sederhana"
+      ],
+      "badgeLulusan": "sang-pemula",
+      "xpKelulusan": 100
+    },
+    {
+      "id": 2,
+      "nama": "Dasar Solid",
+      "subjudul": "Fungsi, pointer, array, dan file",
+      "modul": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "deskripsi": "Mampu memecah program menjadi fungsi, memahami memori (pointer & reference), array/string/struct, file I/O, dan menuntaskan project CRUD.",
+      "estimasiJam": 30,
+      "kriteriaKelulusan": [
+        "Selesaikan membaca Modul 5–13",
+        "Lulus quiz modul dengan nilai >= 80",
+        "Selesaikan 15 soal koding level dasar",
+        "Kumpulkan project: Aplikasi CRUD Console",
+        "Pahami 100% istilah glossary level dasar"
+      ],
+      "badgeLulusan": "dasar-solid",
+      "xpKelulusan": 400
+    },
+    {
+      "id": 3,
+      "nama": "OOP & STL",
+      "subjudul": "Membangun program yang bisa tumbuh",
+      "modul": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "deskripsi": "Menguasai class, encapsulation, inheritance, polymorphism, STL containers, smart pointer, template, dan exception.",
+      "estimasiJam": 35,
+      "kriteriaKelulusan": [
+        "Selesaikan membaca Modul 14–22",
+        "Lulus quiz modul dengan nilai >= 80",
+        "Selesaikan 10 soal level menengah",
+        "Kumpulkan studi kasus: Class Pecahan & Payroll Polymorphic",
+        "Buat sendiri satu class template (misal Stack<T>)"
+      ],
+      "badgeLulusan": "pengrajin-oop",
+      "xpKelulusan": 900
+    },
+    {
+      "id": 4,
+      "nama": "Struktur Data & Algoritma",
+      "subjudul": "Mesin di balik semua program besar",
+      "modul": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "deskripsi": "Menganalisis Big-O, mengimplementasikan linked list/stack/queue/BST/hash table sendiri, sorting & searching, graph BFS/DFS, dan project akhir inventaris.",
+      "estimasiJam": 45,
+      "kriteriaKelulusan": [
+        "Selesaikan membaca Modul 23–30",
+        "Lulus quiz modul dengan nilai >= 80",
+        "Selesaikan 10 soal level lanjutan",
+        "Implementasi sendiri: linked list, stack, queue, BST, hash table",
+        "Kumpulkan Project Akhir: Aplikasi Inventaris"
+      ],
+      "badgeLulusan": "master-dsa",
+      "xpKelulusan": 1600
+    }
+  ],
+  "badges": [
+    {
+      "id": "hello-world",
+      "nama": "Hello, Dunia!",
+      "ikon": "👋",
+      "syarat": "Jalankan program C++ pertamamu",
+      "xp": 10,
+      "kategori": "momen"
+    },
+    {
+      "id": "streak-7",
+      "nama": "Api yang Menyala",
+      "ikon": "🔥",
+      "syarat": "Belajar 7 hari berturut-turut",
+      "xp": 50,
+      "kategori": "streak"
+    },
+    {
+      "id": "streak-30",
+      "nama": "Api Unggun Abadi",
+      "ikon": "🏔️",
+      "syarat": "Belajar 30 hari berturut-turut",
+      "xp": 200,
+      "kategori": "streak"
+    },
+    {
+      "id": "soal-10",
+      "nama": "Pemecah Soal Peringkat Awal",
+      "ikon": "🧩",
+      "syarat": "Selesaikan 10 soal",
+      "xp": 30,
+      "kategori": "latihan"
+    },
+    {
+      "id": "soal-50",
+      "nama": "Mesin Pemecah Soal",
+      "ikon": "⚙️",
+      "syarat": "Selesaikan 50 soal",
+      "xp": 150,
+      "kategori": "latihan"
+    },
+    {
+      "id": "zero-bug-5",
+      "nama": "Sinaru Pertama Kali",
+      "ikon": "🎯",
+      "syarat": "5 soal koding lulus test case pada percobaan pertama",
+      "xp": 40,
+      "kategori": "latihan"
+    },
+    {
+      "id": "project-crud",
+      "nama": "Tukang Database Mini",
+      "ikon": "🗄️",
+      "syarat": "Selesaikan project CRUD console",
+      "xp": 100,
+      "kategori": "project"
+    },
+    {
+      "id": "oop-master",
+      "nama": "Pengrajin OOP",
+      "ikon": "🏛️",
+      "syarat": "Lulus level 3 (OOP & STL)",
+      "xp": 150,
+      "kategori": "level"
+    },
+    {
+      "id": "dsa-master",
+      "nama": "Master Struktur Data",
+      "ikon": "🌳",
+      "syarat": "Lulus level 4 (DSA) + project akhir",
+      "xp": 300,
+      "kategori": "level"
+    },
+    {
+      "id": "bug-hunter-10",
+      "nama": "Pemburu Bug",
+      "ikon": "🐞",
+      "syarat": "Jawab 10 soal 'spot the bug' dengan benar",
+      "xp": 50,
+      "kategori": "latihan"
+    },
+    {
+      "id": "guru-rekursi",
+      "nama": "Guru Rekursi",
+      "ikon": "🌀",
+      "syarat": "Selesaikan 5 soal rekursi/DSA tanpa melihat solusi",
+      "xp": 60,
+      "kategori": "latihan"
+    },
+    {
+      "id": "kurikulum-tuntas",
+      "nama": "Lulusan C++",
+      "ikon": "🎓",
+      "syarat": "Selesaikan seluruh level 1–4",
+      "xp": 500,
+      "kategori": "momen"
+    }
+  ],
+  "xpRules": {
+    "aktivitas": {
+      "baca_modul_selesai": 5,
+      "quiz_benar": 10,
+      "soal_output_benar": 10,
+      "soal_koding_mudah": 10,
+      "soal_koding_sedang": 20,
+      "soal_koding_sulit": 35,
+      "studi_kasus": 50,
+      "project_level": 100,
+      "implementasi_struktur_data_sendiri": 60
+    },
+    "bonus": {
+      "lulus_percobaan_pertama": 1.5,
+      "streak_harian": "+5 XP per hari streak (maks +50/minggu)"
+    },
+    "tier": [
+      {
+        "nama": "Benih",
+        "minXp": 0
+      },
+      {
+        "nama": "Semi",
+        "minXp": 200
+      },
+      {
+        "nama": "Tunas",
+        "minXp": 500
+      },
+      {
+        "nama": "Muda",
+        "minXp": 900
+      },
+      {
+        "nama": "Pohon Kokoh",
+        "minXp": 1400
+      },
+      {
+        "nama": "Rimbawan",
+        "minXp": 2000
+      }
+    ]
+  }
+}

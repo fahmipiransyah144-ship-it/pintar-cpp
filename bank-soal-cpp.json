@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "judul": "Bank Soal Latihan C++ — Website Belajar C++",
+    "konvensi_koding": "Soal 'koding' dinilai otomatis: program dijalankan dengan stdin dari testCases[i].input, output dibandingkan dengan testCases[i].output (perbandingan trim). Field 'solusi' adalah jawaban referensi — jangan dikirim ke client!",
+    "total": 44
+  },
+  "soal": [
+    {
+      "id": "D01",
+      "modul": 1,
+      "level": "dasar",
+      "tipe": "output",
+      "judul": "Output bertemu-tumpuk",
+      "kode": "#include <iostream>\nint main() {\n    std::cout << \"Halo\" << \" Dunia\" << 2026;\n}",
+      "jawaban": "Halo Dunia2026",
+      "pembahasan": "cout tidak otomatis menambah spasi atau baris baru. Kedua string digabung persis, dan angka 2026 langsung menempel setelah 'Dunia'.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "D02",
+      "modul": 3,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Kalkulator Sederhana",
+      "deskripsi": "Baca dua angka dan satu operator (format: angka operator angka), lalu cetak hasilnya dengan format 'Hasil: X'. Jika pembagian dengan nol, cetak 'Error: pembagian nol'.",
+      "starterCode": "#include <iostream>\nint main() {\n    double a, b;\n    char op;\n    std::cin >> a >> op >> b;\n    // TODO: lengkapi\n}",
+      "solusi": "#include <iostream>\nint main() {\n    double a, b;\n    char op;\n    std::cin >> a >> op >> b;\n    if (op == '+') std::cout << \"Hasil: \" << a + b << '\\n';\n    else if (op == '-') std::cout << \"Hasil: \" << a - b << '\\n';\n    else if (op == '*') std::cout << \"Hasil: \" << a * b << '\\n';\n    else if (op == '/') {\n        if (b == 0) std::cout << \"Error: pembagian nol\\n\";\n        else std::cout << \"Hasil: \" << a / b << '\\n';\n    } else std::cout << \"Operator tidak dikenal\\n\";\n}",
+      "testCases": [
+        {
+          "input": "5 * 3",
+          "output": "Hasil: 15"
+        },
+        {
+          "input": "10 / 4",
+          "output": "Hasil: 2.5"
+        },
+        {
+          "input": "7 / 0",
+          "output": "Error: pembagian nol"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "if-else",
+        "cin/cout",
+        "double"
+      ]
+    },
+    {
+      "id": "D03",
+      "modul": 2,
+      "level": "dasar",
+      "tipe": "output",
+      "judul": "Pembagian integer",
+      "kode": "#include <iostream>\nint main() {\n    std::cout << 5 / 2 << 5 % 2 << 5.0 / 2;\n}",
+      "jawaban": "122.5",
+      "pembahasan": "5/2 = 2 (kedua operand integer → integer division), 5%2 = 1 (sisa), 5.0/2 = 2.5 (satu operand double → hasil desimal).",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "D04",
+      "modul": 3,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Ganjil atau Genap",
+      "deskripsi": "Baca satu bilangan bulat, cetak 'Ganjil' atau 'Genap'.",
+      "starterCode": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << (n % 2 == 0 ? \"Genap\" : \"Ganjil\") << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "7",
+          "output": "Ganjil"
+        },
+        {
+          "input": "8",
+          "output": "Genap"
+        },
+        {
+          "input": "0",
+          "output": "Genap"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "modulo",
+        "ternary"
+      ]
+    },
+    {
+      "id": "D05",
+      "modul": 3,
+      "level": "dasar",
+      "tipe": "spot_bug",
+      "judul": "Assignment menyamar jadi kondisi",
+      "kode": "if (a = 5) {\n    std::cout << \"sama dengan lima\";\n}",
+      "jawaban": "Harusnya pakai '==' bukan '='",
+      "pembahasan": "'=' adalah assignment: kode ini justru MENGISI a dengan 5, dan kondisinya selalu true. Perbandingan memakai '=='. Aktifkan -Wall agar compiler memberi peringatan.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "D06",
+      "modul": 5,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Luas & Keliling dengan Fungsi",
+      "deskripsi": "Baca panjang dan lebar, cetak 'Luas: X' dan 'Keliling: Y' menggunakan dua fungsi (bukan langsung di main).",
+      "starterCode": "#include <iostream>\n\n// TODO: buat fungsi luas() dan keliling()\n\nint main() {\n    double p, l;\n    std::cin >> p >> l;\n}",
+      "solusi": "#include <iostream>\n\ndouble luas(double p, double l) { return p * l; }\ndouble keliling(double p, double l) { return 2 * (p + l); }\n\nint main() {\n    double p, l;\n    std::cin >> p >> l;\n    std::cout << \"Luas: \" << luas(p, l) << '\\n';\n    std::cout << \"Keliling: \" << keliling(p, l) << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "4 5",
+          "output": "Luas: 20\nKeliling: 18"
+        },
+        {
+          "input": "2.5 4",
+          "output": "Luas: 10\nKeliling: 13"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "fungsi",
+        "parameter",
+        "return"
+      ]
+    },
+    {
+      "id": "D07",
+      "modul": 4,
+      "level": "dasar",
+      "tipe": "output",
+      "judul": "Loop dan perkalian",
+      "kode": "#include <iostream>\nint main() {\n    for (int i = 1; i <= 3; ++i)\n        std::cout << i * i;\n}",
+      "jawaban": "149",
+      "pembahasan": "i = 1,2,3 menghasilkan i*i = 1, 4, 9 — dicetak tanpa spasi karena tidak ada ' ' di cout.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "D08",
+      "modul": 5,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Faktorial",
+      "deskripsi": "Baca satu bilangan n, cetak n! (faktorial) gunakan loop. Perhatikan: 0! = 1.",
+      "starterCode": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    long long hasil = 1;\n    for (int i = 2; i <= n; ++i) hasil *= i;\n    std::cout << hasil << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5",
+          "output": "120"
+        },
+        {
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "input": "12",
+          "output": "479001600"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "loop",
+        "long long"
+      ]
+    },
+    {
+      "id": "D09",
+      "modul": 3,
+      "level": "dasar",
+      "tipe": "spot_bug",
+      "judul": "Program tidak pernah berhenti",
+      "kode": "int i = 0;\nwhile (i < 5) {\n    std::cout << i << '\\n';\n}",
+      "jawaban": "Lupa increment i++ di dalam loop",
+      "pembahasan": "Kondisi i < 5 tidak pernah berubah → infinite loop. Tambahkan ++i di dalam badan loop.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "D10",
+      "modul": 4,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Segitiga Siku-Siku",
+      "deskripsi": "Baca tinggi n, cetak segitiga siku-siku dari bintang: baris ke-i berisi i bintang.",
+      "starterCode": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    for (int i = 1; i <= n; ++i) {\n        for (int j = 1; j <= i; ++j) std::cout << '*';\n        std::cout << '\\n';\n    }\n}",
+      "testCases": [
+        {
+          "input": "4",
+          "output": "*\n**\n***\n****"
+        },
+        {
+          "input": "1",
+          "output": "*"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "loop bersarang"
+      ]
+    },
+    {
+      "id": "D11",
+      "modul": 3,
+      "level": "dasar",
+      "tipe": "output",
+      "judul": "Fallthrough switch",
+      "kode": "#include <iostream>\nint main() {\n    int pilihan = 1;\n    switch (pilihan) {\n        case 1: std::cout << \"Satu\";\n        case 2: std::cout << \"Dua\"; break;\n        default: std::cout << \"Lain\";\n    }\n}",
+      "jawaban": "SatuDua",
+      "pembahasan": "Lupa break pada case 1 membuat eksekusi 'jatuh' (fallthrough) ke case 2. Tambahkan break untuk menghentikan.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "D12",
+      "modul": 7,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Nilai Terbesar dalam Array",
+      "deskripsi": "Baca n, lalu n bilangan (boleh negatif). Cetak nilai terbesar.",
+      "starterCode": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\nint main() {\n    int n;\n    std::cin >> n;\n    int maks;\n    std::cin >> maks;              // elemen pertama jadi awal\n    for (int i = 1; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        if (x > maks) maks = x;\n    }\n    std::cout << maks << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5\n3 9 1 7 2",
+          "output": "9"
+        },
+        {
+          "input": "4\n-5 -2 -9 -1",
+          "output": "-1"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "array",
+        "loop"
+      ]
+    },
+    {
+      "id": "D13",
+      "modul": 7,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Rata-rata dengan Presisi",
+      "deskripsi": "Baca n, lalu n bilangan. Cetak rata-rata dengan 2 angka di belakang koma (pakai fixed dan setprecision).",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <iomanip>\nint main() {\n    int n;\n    std::cin >> n;\n    double total = 0;\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        total += x;\n    }\n    std::cout << std::fixed << std::setprecision(2) << total / n << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "4\n80 75 90 95",
+          "output": "85.00"
+        },
+        {
+          "input": "3\n10 20 30",
+          "output": "20.00"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "array",
+        "cast double",
+        "iomanip"
+      ]
+    },
+    {
+      "id": "D14",
+      "modul": 6,
+      "level": "dasar",
+      "tipe": "output",
+      "judul": "Dereference pointer",
+      "kode": "#include <iostream>\nint main() {\n    int a = 5;\n    int* p = &a;\n    *p = 10;\n    std::cout << a;\n}",
+      "jawaban": "10",
+      "pembahasan": "*p = 10 mengubah NILAI di alamat yang ditunjuk p — dan p menunjuk ke a. Jadi a ikut berubah menjadi 10.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "D15",
+      "modul": 6,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Tukar Dua Variabel (pass by reference)",
+      "deskripsi": "Baca dua bilangan, tukar nilainya menggunakan fungsi dengan parameter reference (&), lalu cetak 'a b' setelah ditukar.",
+      "starterCode": "#include <iostream>\n\n// TODO: buat fungsi tukar(int& a, int& b)\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    // panggil tukar, lalu cetak\n}",
+      "solusi": "#include <iostream>\n\nvoid tukar(int& a, int& b) {\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    tukar(a, b);\n    std::cout << a << ' ' << b << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "1 2",
+          "output": "2 1"
+        },
+        {
+          "input": "10 20",
+          "output": "20 10"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "pass by reference"
+      ]
+    },
+    {
+      "id": "D16",
+      "modul": 8,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Hitung Huruf Vokal",
+      "deskripsi": "Baca satu kata (tanpa spasi), cetak jumlah huruf vokal (a, e, i, o, u — besar maupun kecil).",
+      "starterCode": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    int jumlah = 0;\n    for (char c : kata) {\n        char kecil = (c >= 'A' && c <= 'Z') ? c + 32 : c;\n        if (kecil == 'a' || kecil == 'e' || kecil == 'i' || kecil == 'o' || kecil == 'u')\n            ++jumlah;\n    }\n    std::cout << jumlah << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "Fahmi",
+          "output": "2"
+        },
+        {
+          "input": "BCDFG",
+          "output": "0"
+        },
+        {
+          "input": "AkuKamu",
+          "output": "4"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "string",
+        "loop",
+        "char"
+      ]
+    },
+    {
+      "id": "D17",
+      "modul": 7,
+      "level": "dasar",
+      "tipe": "spot_bug",
+      "judul": "Out-of-bounds diam-diam",
+      "kode": "int nilai[5] = {1, 2, 3, 4, 5};\nfor (int i = 0; i <= 5; ++i)\n    std::cout << nilai[i] << ' ';",
+      "jawaban": "Loop sampai i <= 5, padahal index valid hanya 0-4 (i < 5)",
+      "pembahasan": "Array 5 elemen punya index 0 sampai 4. Mengakses index 5 = out-of-bounds — tidak ditolak compiler, hasilnya membaca memori milik orang lain (perilaku acak).",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "D18",
+      "modul": 5,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Jumlah Digit",
+      "deskripsi": "Baca satu bilangan bulat positif, cetak jumlah digit-digitnya. (Contoh: 12345 → 1+2+3+4+5 = 15)",
+      "starterCode": "#include <iostream>\nint main() {\n    long long n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\nint main() {\n    long long n;\n    std::cin >> n;\n    int jumlah = 0;\n    while (n > 0) {\n        jumlah += n % 10;    // ambil digit terakhir\n        n /= 10;             // buang digit terakhir\n    }\n    std::cout << jumlah << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "12345",
+          "output": "15"
+        },
+        {
+          "input": "1000",
+          "output": "1"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "modulo",
+        "while"
+      ]
+    },
+    {
+      "id": "D19",
+      "modul": 8,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Balik String",
+      "deskripsi": "Baca satu kata, cetak terbalik.",
+      "starterCode": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    std::string balik = \"\";\n    for (int i = kata.length() - 1; i >= 0; --i)\n        balik += kata[i];\n    std::cout << balik << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "Fahmi",
+          "output": "imhaF"
+        },
+        {
+          "input": "abc",
+          "output": "cba"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "string",
+        "index"
+      ]
+    },
+    {
+      "id": "D20",
+      "modul": 9,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Mahasiswa IPK Tertinggi (struct)",
+      "deskripsi": "Baca n, lalu n baris 'nama ipk'. Cetak 'IPK tertinggi: <nama> (<ipk>)' menggunakan struct Mahasiswa.",
+      "starterCode": "#include <iostream>\n#include <string>\nstruct Mahasiswa { std::string nama; double ipk; };\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <string>\nstruct Mahasiswa { std::string nama; double ipk; };\nint main() {\n    int n;\n    std::cin >> n;\n    Mahasiswa terbaik;\n    for (int i = 0; i < n; ++i) {\n        Mahasiswa m;\n        std::cin >> m.nama >> m.ipk;\n        if (i == 0 || m.ipk > terbaik.ipk) terbaik = m;\n    }\n    std::cout << \"IPK tertinggi: \" << terbaik.nama << \" (\" << terbaik.ipk << \")\\n\";\n}",
+      "testCases": [
+        {
+          "input": "3\nFahmi 3.75\nBudi 3.20\nCitra 3.90",
+          "output": "IPK tertinggi: Citra (3.9)"
+        },
+        {
+          "input": "2\nA 2.0\nB 2.5",
+          "output": "IPK tertinggi: B (2.5)"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "struct",
+        "array of struct"
+      ]
+    },
+    {
+      "id": "D21",
+      "modul": 10,
+      "level": "dasar",
+      "tipe": "koding",
+      "judul": "Salin Array ke File",
+      "deskripsi": "Program membaca n dan n angka, menulisnya ke 'hasil.txt', lalu membaca kembali dan mencetak jumlah totalnya ke layar.",
+      "starterCode": "#include <iostream>\n#include <fstream>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO: tulis ke file, baca kembali, cetak jumlah\n}",
+      "solusi": "#include <iostream>\n#include <fstream>\nint main() {\n    int n;\n    std::cin >> n;\n    std::ofstream out(\"hasil.txt\");\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        out << x << ' ';\n    }\n    out.close();\n\n    std::ifstream in(\"hasil.txt\");\n    long long total = 0;\n    int x;\n    while (in >> x) total += x;\n    std::cout << \"Total: \" << total << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "4\n1 2 3 4",
+          "output": "Total: 10"
+        },
+        {
+          "input": "3\n100 200 300",
+          "output": "Total: 600"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "file I/O",
+        "ofstream",
+        "ifstream"
+      ]
+    },
+    {
+      "id": "L01",
+      "modul": 15,
+      "level": "menengah",
+      "tipe": "output",
+      "judul": "Urutan constructor & destructor",
+      "kode": "#include <iostream>\nclass Pelacak {\npublic:\n    Pelacak()  { std::cout << \"Lahir\"; }\n    ~Pelacak() { std::cout << \"Hancur\"; }\n};\nint main() {\n    Pelacak p1;\n    {\n        Pelacak p2;\n    }\n    std::cout << \"x\";\n}",
+      "jawaban": "LahirLahirHancurxHancur",
+      "pembahasan": "p1 lahir → p2 lahir → p2 keluar scope (Hancur) → cetak x → main selesai, p1 hancur (Hancur). Object hancur kebalikan urutan lahir.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "L02",
+      "modul": 14,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Class Lingkaran dengan Validasi",
+      "deskripsi": "Buat class Lingkaran dengan member private radius, setter yang menolak radius <= 0 (abaikan), dan method luas(). Baca radius, set, cetak 'Luas: X' dengan 2 angka desimal (pi = 3.14159). Jika radius invalid, luas tetap 0.",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nclass Lingkaran {\nprivate:\n    double radius = 0;\npublic:\n    // TODO: setRadius dengan validasi, getRadius, luas()\n};\nint main() {\n    Lingkaran l;\n    double r;\n    std::cin >> r;\n    l.setRadius(r);\n    std::cout << std::fixed << std::setprecision(2) << \"Luas: \" << l.luas() << '\\n';\n}",
+      "solusi": "#include <iostream>\n#include <iomanip>\nclass Lingkaran {\nprivate:\n    double radius = 0;\npublic:\n    void setRadius(double r) {\n        if (r > 0) radius = r;    // validasi di satu pintu\n    }\n    double getRadius() const { return radius; }\n    double luas() const { return 3.14159 * radius * radius; }\n};\nint main() {\n    Lingkaran l;\n    double r;\n    std::cin >> r;\n    l.setRadius(r);\n    std::cout << std::fixed << std::setprecision(2) << \"Luas: \" << l.luas() << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "7",
+          "output": "Luas: 153.94"
+        },
+        {
+          "input": "1",
+          "output": "Luas: 3.14"
+        },
+        {
+          "input": "-5",
+          "output": "Luas: 0.00"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "class",
+        "encapsulation",
+        "const method"
+      ]
+    },
+    {
+      "id": "L03",
+      "modul": 15,
+      "level": "menengah",
+      "tipe": "spot_bug",
+      "judul": "Setter yang tidak meng-set",
+      "kode": "void setNama(std::string nama) {\n    nama = nama;\n}",
+      "jawaban": "Parameter menimpa member: harus this->nama = nama;",
+      "pembahasan": "Karena parameter bernama sama dengan member, 'nama = nama' hanya mengisi parameter dengan dirinya sendiri. Gunakan this->nama untuk merujuk member.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "L04",
+      "modul": 19,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Ranking Siswa (vector + sort)",
+      "deskripsi": "Baca n, lalu n baris 'nama nilai'. Urutkan dari nilai terbesar, cetak nama satu per baris.",
+      "starterCode": "#include <iostream>\n#include <algorithm>\n#include <string>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <algorithm>\n#include <string>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<std::pair<int, std::string>> siswa;\n    for (int i = 0; i < n; ++i) {\n        std::string nama;\n        int nilai;\n        std::cin >> nama >> nilai;\n        siswa.push_back({nilai, nama});\n    }\n    std::sort(siswa.begin(), siswa.end(),\n              [](const auto& a, const auto& b) { return a.first > b.first; });\n    for (const auto& s : siswa) std::cout << s.second << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "3\nBudi 80\nFahmi 90\nCitra 85",
+          "output": "Fahmi\nCitra\nBudi"
+        },
+        {
+          "input": "2\nAndi 70\nRani 70",
+          "output": "Andi\nRani"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "vector",
+        "sort",
+        "lambda",
+        "pair"
+      ]
+    },
+    {
+      "id": "L05",
+      "modul": 18,
+      "level": "menengah",
+      "tipe": "output",
+      "judul": "Polymorphism lewat reference",
+      "kode": "#include <iostream>\nclass Hewan {\npublic:\n    virtual void suara() const { std::cout << \"Hewan bersuara\"; }\n    virtual ~Hewan() = default;\n};\nclass Kucing : public Hewan {\npublic:\n    void suara() const override { std::cout << \"Meong!\"; }\n};\nint main() {\n    Kucing k;\n    Hewan& h = k;\n    h.suara();\n}",
+      "jawaban": "Meong!",
+      "pembahasan": "h bertipe Hewan& tetapi menunjuk object Kucing. Karena suara() virtual, method dipilih saat runtime sesuai OBJECT aslinya → versi Kucing. Tanpa virtual, hasilnya 'Hewan bersuara'.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "L06",
+      "modul": 18,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Abstract Class Bentuk",
+      "deskripsi": "Buat abstract class Bentuk dengan pure virtual luas(). Turunkan Persegi (sisi) dan Lingkaran (jari-jari, pi = 3.14159). Program: baca 'persegi <sisi>' atau 'lingkaran <r>', cetak luas dengan 2 desimal.",
+      "starterCode": "#include <iostream>\n#include <iomanip>\n#include <memory>\n#include <string>\n// TODO: Bentuk, Persegi, Lingkaran\nint main() {\n    std::string jenis;\n    double angka;\n    std::cin >> jenis >> angka;\n    // TODO: buat object sesuai jenis, cetak luas\n}",
+      "solusi": "#include <iostream>\n#include <iomanip>\n#include <memory>\n#include <string>\nclass Bentuk {\npublic:\n    virtual double luas() const = 0;\n    virtual ~Bentuk() = default;\n};\nclass Persegi : public Bentuk {\n    double sisi;\npublic:\n    Persegi(double s) : sisi(s) {}\n    double luas() const override { return sisi * sisi; }\n};\nclass Lingkaran : public Bentuk {\n    double r;\npublic:\n    Lingkaran(double radius) : r(radius) {}\n    double luas() const override { return 3.14159 * r * r; }\n};\nint main() {\n    std::string jenis;\n    double angka;\n    std::cin >> jenis >> angka;\n    std::unique_ptr<Bentuk> b;\n    if (jenis == \"persegi\") b = std::make_unique<Persegi>(angka);\n    else                    b = std::make_unique<Lingkaran>(angka);\n    std::cout << std::fixed << std::setprecision(2) << b->luas() << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "persegi 4",
+          "output": "16.00"
+        },
+        {
+          "input": "lingkaran 7",
+          "output": "153.94"
+        }
+      ],
+      "kesulitan": "sulit",
+      "xp": 35,
+      "konsep": [
+        "abstract class",
+        "pure virtual",
+        "unique_ptr",
+        "polymorphism"
+      ]
+    },
+    {
+      "id": "L07",
+      "modul": 19,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Statistik Vector (STL)",
+      "deskripsi": "Baca n, lalu n angka ke vector. Cetak 'Jumlah: X' dan 'Maks: Y'.",
+      "starterCode": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> v(n);\n    for (int& x : v) std::cin >> x;\n    long long jumlah = 0;\n    int maks = v[0];\n    for (int x : v) {\n        jumlah += x;\n        if (x > maks) maks = x;\n    }\n    std::cout << \"Jumlah: \" << jumlah << '\\n';\n    std::cout << \"Maks: \" << maks << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5\n10 3 8 20 2",
+          "output": "Jumlah: 43\nMaks: 20"
+        },
+        {
+          "input": "1\n-7",
+          "output": "Jumlah: -7\nMaks: -7"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "vector",
+        "range-based for"
+      ]
+    },
+    {
+      "id": "L08",
+      "modul": 20,
+      "level": "menengah",
+      "tipe": "output",
+      "judul": "map selalu terurut",
+      "kode": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> m;\n    m[\"b\"] = 1;\n    m[\"a\"] = 2;\n    for (const auto& [k, v] : m)\n        std::cout << k << v;\n}",
+      "jawaban": "a2b1",
+      "pembahasan": "std::map menyimpan berdasar kunci TERURUT (Red-Black tree), bukan urutan penyisipan. Iterasi menghasilkan 'a' dulu lalu 'b'.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "L09",
+      "modul": 20,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Penghitung Kata (map)",
+      "deskripsi": "Baca n, lalu n kata. Cetak frekuensi setiap kata berurut alfabetis, format '<kata>: <jumlah>' satu per baris.",
+      "starterCode": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    int n;\n    std::cin >> n;\n    std::map<std::string, int> frekuensi;\n    for (int i = 0; i < n; ++i) {\n        std::string kata;\n        std::cin >> kata;\n        ++frekuensi[kata];\n    }\n    for (const auto& [kata, jumlah] : frekuensi)\n        std::cout << kata << \": \" << jumlah << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "3\napel\njeruk\napel",
+          "output": "apel: 2\njeruk: 1"
+        },
+        {
+          "input": "4\nb\na\nb\na",
+          "output": "a: 2\nb: 2"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "map",
+        "penghitung frekuensi"
+      ]
+    },
+    {
+      "id": "L10",
+      "modul": 25,
+      "level": "menengah",
+      "tipe": "koding",
+      "judul": "Perilaku Stack (LIFO)",
+      "deskripsi": "Baca n, lalu n angka. Masukkan semuanya ke std::stack, lalu keluarkan semua dan cetak dengan pemisah spasi (output terbalik — bukti LIFO).",
+      "starterCode": "#include <iostream>\n#include <stack>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <stack>\nint main() {\n    int n;\n    std::cin >> n;\n    std::stack<int> s;\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        s.push(x);\n    }\n    bool pertama = true;\n    while (!s.empty()) {\n        if (!pertama) std::cout << ' ';\n        std::cout << s.top();\n        s.pop();\n        pertama = false;\n    }\n    std::cout << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
+        },
+        {
+          "input": "3\n7 8 9",
+          "output": "9 8 7"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "stack",
+        "LIFO"
+      ]
+    },
+    {
+      "id": "L11",
+      "modul": 21,
+      "level": "menengah",
+      "tipe": "output",
+      "judul": "Reference counting shared_ptr",
+      "kode": "#include <iostream>\n#include <memory>\nint main() {\n    auto a = std::make_shared<int>(42);\n    std::cout << a.use_count();\n    {\n        auto b = a;\n        std::cout << a.use_count();\n    }\n    std::cout << a.use_count();\n}",
+      "jawaban": "121",
+      "pembahasan": "Awalnya 1 pemilik. Salin ke b → 2. b keluar scope → kembali 1. Memori dihapus otomatis saat pemilik terakhir hancur.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "L12",
+      "modul": 20,
+      "level": "menengah",
+      "tipe": "spot_bug",
+      "judul": "map tumbuh sendiri saat cek",
+      "kode": "std::map<std::string, int> stok;\nif (stok[\"pensil\"] > 0)   // maksudnya cek stok\n    std::cout << \"ada\";",
+      "jawaban": "operator[] membuat entry baru bernilai 0 jika kunci belum ada — gunakan count()/find() untuk cek",
+      "pembahasan": "Setelah baris ini dijalankan, stok.size() bertambah 1 padahal kita 'hanya' memeriksa. Untuk cek tanpa menambah: stok.count(\"pensil\") atau stok.find(...).",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "B01",
+      "modul": 23,
+      "level": "lanjutan",
+      "tipe": "output",
+      "judul": "Menghitung iterasi loop bersarang",
+      "kode": "#include <iostream>\nint main() {\n    int n = 3, c = 0;\n    for (int i = 0; i < n; ++i)\n        for (int j = 0; j < i; ++j)\n            ++c;\n    std::cout << c;\n}",
+      "jawaban": "3",
+      "pembahasan": "i=0: 0 iterasi; i=1: 1; i=2: 2 → total 3. Loop bersarang tidak selalu n² — totalnya tergantung batas loop dalam (di sini ~n²/2, tetap O(n²)).",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "B02",
+      "modul": 23,
+      "level": "lanjutan",
+      "tipe": "pilihan",
+      "judul": "Kompleksitas binary search",
+      "pertanyaan": "Berapa kompleksitas waktu binary search pada array berukuran n yang sudah terurut?",
+      "pilihan": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "jawaban": "O(log n)",
+      "pembahasan": "Setiap langkah memangkas ruang pencarian menjadi setengah: n → n/2 → n/4 ... sampai 1. Jumlah langkah ≈ log₂(n). Untuk n = 1 miliar hanya ~30 langkah.",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "B03",
+      "modul": 26,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Bubble Sort",
+      "deskripsi": "Baca n, lalu n angka. Urutkan menaik dengan algoritma bubble sort (tanpa std::sort!), cetak dengan pemisah spasi.",
+      "starterCode": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> v(n);\n    for (int& x : v) std::cin >> x;\n\n    for (int i = 0; i < n - 1; ++i) {\n        bool tertukar = false;\n        for (int j = 0; j < n - 1 - i; ++j)\n            if (v[j] > v[j + 1]) {\n                std::swap(v[j], v[j + 1]);\n                tertukar = true;\n            }\n        if (!tertukar) break;\n    }\n\n    for (int i = 0; i < n; ++i) {\n        std::cout << v[i];\n        if (i < n - 1) std::cout << ' ';\n    }\n    std::cout << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5\n5 3 9 1 7",
+          "output": "1 3 5 7 9"
+        },
+        {
+          "input": "3\n2 1 3",
+          "output": "1 2 3"
+        },
+        {
+          "input": "1\n42",
+          "output": "42"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "bubble sort",
+        "swap",
+        "early exit"
+      ]
+    },
+    {
+      "id": "B04",
+      "modul": 27,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Binary Search",
+      "deskripsi": "Baca n, n angka TERURUT, lalu target. Cetak index target (binary search) atau -1 jika tidak ada.",
+      "starterCode": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <vector>\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> v(n);\n    for (int& x : v) std::cin >> x;\n    int target;\n    std::cin >> target;\n\n    int kiri = 0, kanan = n - 1, hasil = -1;\n    while (kiri <= kanan) {\n        int tengah = kiri + (kanan - kiri) / 2;\n        if (v[tengah] == target) { hasil = tengah; break; }\n        if (v[tengah] < target) kiri = tengah + 1;\n        else kanan = tengah - 1;\n    }\n    std::cout << hasil << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "10\n2 5 8 12 16 23 38 56 72 91\n23",
+          "output": "5"
+        },
+        {
+          "input": "10\n2 5 8 12 16 23 38 56 72 91\n40",
+          "output": "-1"
+        },
+        {
+          "input": "1\n7\n7",
+          "output": "0"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "binary search",
+        "O(log n)"
+      ]
+    },
+    {
+      "id": "B07",
+      "modul": 25,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Validasi Kurung (stack)",
+      "deskripsi": "Baca satu string berisi kurung ( ) [ ] { } dan karakter lain. Cetak 'seimbang' jika semua kurung seimbang dan bertingkat benar, 'tidak' jika tidak.",
+      "starterCode": "#include <iostream>\n#include <stack>\n#include <string>\nint main() {\n    std::string s;\n    std::cin >> s;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <stack>\n#include <string>\nint main() {\n    std::string s;\n    std::cin >> s;\n    std::stack<char> tumpukan;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') tumpukan.push(c);\n        else if (c == ')' || c == ']' || c == '}') {\n            if (tumpukan.empty()) { ok = false; break; }\n            char buka = tumpukan.top(); tumpukan.pop();\n            if ((c == ')' && buka != '(') || (c == ']' && buka != '[') ||\n                (c == '}' && buka != '{')) { ok = false; break; }\n        }\n    }\n    std::cout << ((ok && tumpukan.empty()) ? \"seimbang\" : \"tidak\") << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "{[()]}",
+          "output": "seimbang"
+        },
+        {
+          "input": "{[(]}",
+          "output": "tidak"
+        },
+        {
+          "input": "((",
+          "output": "tidak"
+        },
+        {
+          "input": "a(b)c[d]",
+          "output": "seimbang"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "stack",
+        "pola memori menunggu pasangan"
+      ]
+    },
+    {
+      "id": "B08",
+      "modul": 25,
+      "level": "lanjutan",
+      "tipe": "output",
+      "judul": "Queue vs Stack",
+      "kode": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q;\n    for (int x : {1, 2, 3}) q.push(x);\n    while (!q.empty()) {\n        std::cout << q.front() << ' ';\n        q.pop();\n    }\n}",
+      "jawaban": "1 2 3 ",
+      "pembahasan": "Queue = FIFO: keluar sesuai urutan masuk (berbeda dengan stack yang akan mencetak '3 2 1').",
+      "kesulitan": "mudah",
+      "xp": 10
+    },
+    {
+      "id": "B09",
+      "modul": 29,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Kata Terpopuler (hash/map)",
+      "deskripsi": "Baca n, lalu n kata. Cetak kata yang paling sering muncul beserta jumlahnya, format '<kata> <jumlah>'. (Dijamin ada satu pemenang unik.)",
+      "starterCode": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    int n;\n    std::cin >> n;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    int n;\n    std::cin >> n;\n    std::map<std::string, int> frek;\n    for (int i = 0; i < n; ++i) {\n        std::string kata;\n        std::cin >> kata;\n        ++frek[kata];\n    }\n    std::string terbaik;\n    int maks = 0;\n    for (const auto& [kata, j] : frek)\n        if (j > maks) { maks = j; terbaik = kata; }\n    std::cout << terbaik << ' ' << maks << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "5\napel\njeruk\napel\npisang\napel",
+          "output": "apel 3"
+        },
+        {
+          "input": "3\nsatu\ndua\ndua",
+          "output": "dua 2"
+        }
+      ],
+      "kesulitan": "sedang",
+      "xp": 20,
+      "konsep": [
+        "map",
+        "frekuensi maksimum"
+      ]
+    },
+    {
+      "id": "B10",
+      "modul": 29,
+      "level": "lanjutan",
+      "tipe": "spot_bug",
+      "judul": "BFS mengunjungi node dua kali",
+      "kode": "while (!antrian.empty()) {\n    int v = antrian.front();\n    antrian.pop();\n    std::cout << v << ' ';\n    for (int t : adj[v])\n        if (!dikunjungi[t])\n            antrian.push(t);   // bug: belum ditandai!\n    dikunjungi[v] = true;      // ditandai telat\n}",
+      "jawaban": "Tandai dikunjungi saat PUSH, bukan saat pop",
+      "pembahasan": "Node bisa masuk antrian berkali-kali sebelum sempat 'dikunjungi' saat pop. Tandai dikunjungi[t] = true tepat sebelum push. Bug ini membuat BFS boros atau bahkan salah.",
+      "kesulitan": "sulit",
+      "xp": 35
+    },
+    {
+      "id": "B11",
+      "modul": 8,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Cek Palindrom",
+      "deskripsi": "Baca satu kata (huruf kecil). Cetak 'Palindrom' jika dibaca sama dari depan dan belakang, 'Bukan' jika tidak.",
+      "starterCode": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    // TODO\n}",
+      "solusi": "#include <iostream>\n#include <string>\nint main() {\n    std::string kata;\n    std::cin >> kata;\n    bool palindrom = true;\n    for (size_t i = 0; i < kata.length() / 2; ++i)\n        if (kata[i] != kata[kata.length() - 1 - i]) { palindrom = false; break; }\n    std::cout << (palindrom ? \"Palindrom\" : \"Bukan\") << '\\n';\n}",
+      "testCases": [
+        {
+          "input": "katak",
+          "output": "Palindrom"
+        },
+        {
+          "input": "fahmi",
+          "output": "Bukan"
+        },
+        {
+          "input": "a",
+          "output": "Palindrom"
+        }
+      ],
+      "kesulitan": "mudah",
+      "xp": 10,
+      "konsep": [
+        "string",
+        "two pointer"
+      ]
+    },
+    {
+      "id": "B12",
+      "modul": 20,
+      "level": "lanjutan",
+      "tipe": "pilihan",
+      "judul": "Memilih container yang tepat",
+      "pertanyaan": "Kamu butuh menyimpan 'ID → nama' dan setiap iterasi harus menghasilkan data TERURUT berdasar ID. Container apa yang paling tepat?",
+      "pilihan": [
+        "std::vector",
+        "std::unordered_map",
+        "std::map",
+        "std::stack"
+      ],
+      "jawaban": "std::map",
+      "pembahasan": "std::map (Red-Black tree) menyimpan berdasar kunci terurut: iterasi selalu terurut, operasi O(log n). unordered_map lebih cepat (O(1)) tapi urutannya tidak bisa diandalkan.",
+      "kesulitan": "sedang",
+      "xp": 20
+    },
+    {
+      "id": "B13",
+      "modul": 24,
+      "level": "lanjutan",
+      "tipe": "koding",
+      "judul": "Simulasi Linked List",
+      "deskripsi": "Baca n, lalu n angka. Bangun linked list dengan menyisipkan SETIAP angka di depan (pushFront), lalu cetak isinya berurutan dengan '->' sebagai pemisah, diakhiri 'nullptr'.",
+      "starterCode": "#include <iostream>\nstruct Node { int data; Node* next; Node(int d) : data(d), next(nullptr) {} };\nint main() {\n    int n;\n    std::cin >> n;\n    Node* head = nullptr;\n    // TODO: pushFront untuk tiap angka, lalu cetak\n}",
+      "solusi": "#include <iostream>\nstruct Node { int data; Node* next; Node(int d) : data(d), next(nullptr) {} };\nint main() {\n    int n;\n    std::cin >> n;\n    Node* head = nullptr;\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        Node* baru = new Node(x);\n        baru->next = head;\n        head = baru;\n    }\n    for (Node* cur = head; cur != nullptr; cur = cur->next)\n        std::cout << cur->data << (cur->next ? \" -> \" : \" -> nullptr\");\n    std::cout << '\\n';\n    // bersih-bersih\n    while (head) { Node* nx = head->next; delete head; head = nx; }\n}",
+      "testCases": [
+        {
+          "input": "3\n1 2 3",
+          "output": "3 -> 2 -> 1 -> nullptr"
+        },
+        {
+          "input": "1\n7",
+          "output": "7 -> nullptr"
+        }
+      ],
+      "kesulitan": "sulit",
+      "xp": 35,
+      "konsep": [
+        "linked list",
+        "pointer",
+        "pushFront"
+      ]
+    }
+  ]
+}
