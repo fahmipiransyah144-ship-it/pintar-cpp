@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export default function Navbar() {
   const [xp, setXp] = useState(0);
+  const location = useLocation();
 
   const updateXP = () => {
     const savedXP = localStorage.getItem('pintar_cpp_xp') || '0';
@@ -10,24 +12,35 @@ export default function Navbar() {
 
   useEffect(() => {
     updateXP();
-
     window.addEventListener('xpUpdated', updateXP);
     window.addEventListener('storage', updateXP);
-
     return () => {
       window.removeEventListener('xpUpdated', updateXP);
       window.removeEventListener('storage', updateXP);
     };
   }, []);
 
+  const pathMap = {
+    '/': 'Beranda',
+    '/modul': 'Modul Belajar',
+    '/latihan': 'Latihan',
+    '/goals': 'Goals',
+    '/glossary': 'Glossary',
+    '/cheatsheet': 'Cheat Sheet'
+  };
+
   return (
-    <header className="bg-white shadow-sm p-4 flex justify-between items-center">
-      <h1 className="text-xl font-bold text-slate-900">Pintar C++</h1>
-      <div className="flex items-center gap-4">
-        <span className="text-yellow-600 font-bold bg-yellow-50 px-3 py-1 rounded-full border border-yellow-200">
-          ⭐ {xp} XP
-        </span>
-        <div className="text-sm text-gray-600">User: Lokal-ABC123</div>
+    <header className="bg-[#0B1117]/90 backdrop-blur border-b border-slate-800/80 p-4 flex justify-between items-center sticky top-0 z-10">
+      <div className="text-sm text-slate-400 font-medium">
+        Workspace / <span className="text-slate-100">{pathMap[location.pathname] || 'Pintar C++'}</span>
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="px-3 py-1 bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium rounded-md">
+          C++ TRACK
+        </div>
+        <div className="px-3 py-1 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold rounded-md">
+          XP: {xp}
+        </div>
       </div>
     </header>
   );

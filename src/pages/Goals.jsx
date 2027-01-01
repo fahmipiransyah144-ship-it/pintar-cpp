@@ -35,8 +35,8 @@ const Goals = () => {
 
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6 text-slate-900">{goalsData.meta.judul}</h1>
-      <p className="text-gray-600 mb-8 text-left">{goalsData.meta.catatan}</p>
+      <h1 className="text-3xl font-bold mb-6 text-slate-100">{goalsData.meta.judul}</h1>
+      <p className="text-slate-400 mb-8 text-left">{goalsData.meta.catatan}</p>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
         {goalsData.levels.map((level) => {
@@ -45,28 +45,28 @@ const Goals = () => {
           const progressPercentage = totalKriteria > 0 ? Math.round((completedCount / totalKriteria) * 100) : 0;
 
           return (
-            <div key={level.id} className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
-              <h2 className="text-xl font-semibold mb-1 text-slate-900">{level.nama}</h2>
-              <p className="text-sm text-gray-500 mb-3 italic">{level.subjudul}</p>
+            <div key={level.id} className="bg-[#111821] p-6 rounded-xl border border-slate-800 border-l-4 border-l-emerald-400">
+              <h2 className="text-xl font-semibold mb-1 text-slate-100">{level.nama}</h2>
+              <p className="text-sm text-slate-400 mb-3 italic">{level.subjudul}</p>
               
               {/* Progress Bar */}
               <div className="mb-4">
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-gray-600">Progress</span>
-                  <span className="font-semibold text-blue-600">{progressPercentage}%</span>
+                  <span className="text-slate-400">Progress</span>
+                  <span className="font-semibold text-emerald-400">{progressPercentage}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2.5">
+                <div className="w-full bg-slate-800 rounded-full h-2.5">
                   <div 
-                    className="bg-blue-600 h-2.5 rounded-full transition-all duration-500 ease-out" 
+                    className="bg-emerald-400 h-2.5 rounded-full transition-all duration-500 ease-out" 
                     style={{ width: `${progressPercentage}%` }}
                   ></div>
                 </div>
               </div>
 
-              <p className="text-gray-700 mb-4">{level.deskripsi}</p>
+              <p className="text-slate-300 mb-4">{level.deskripsi}</p>
               <div className="mb-4">
-                <h4 className="font-medium text-gray-900 mb-1">Kriteria Kelulusan:</h4>
-                <ul className="text-gray-600 text-sm space-y-2">
+                <h4 className="font-medium text-slate-100 mb-1">Kriteria Kelulusan:</h4>
+                <ul className="text-slate-300 text-sm space-y-2">
                   {level.kriteriaKelulusan.map((kriteria, idx) => {
                     const itemId = `${level.id}-${idx}`;
                     return (
@@ -78,7 +78,7 @@ const Goals = () => {
                           onChange={() => toggleItem(itemId)}
                           className="mt-1 mr-2"
                         />
-                        <label htmlFor={itemId} className={`cursor-pointer ${checkedItems[itemId] ? 'line-through text-gray-400' : ''}`}>
+                        <label htmlFor={itemId} className={`cursor-pointer ${checkedItems[itemId] ? 'line-through text-slate-500' : ''}`}>
                           {kriteria}
                         </label>
                       </li>
@@ -87,8 +87,8 @@ const Goals = () => {
                 </ul>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">XP: {level.xpKelulusan}</span>
-                <span className="text-gray-600">Est: {level.estimasiJam} Jam</span>
+                <span className="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded">XP: {level.xpKelulusan}</span>
+                <span className="text-slate-400">Est: {level.estimasiJam} Jam</span>
               </div>
             </div>
           );

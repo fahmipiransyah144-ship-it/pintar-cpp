@@ -11,7 +11,7 @@ import CheatSheet from './pages/CheatSheet';
 function App() {
   return (
     <Router>
-      <div className="flex h-screen bg-gray-100">
+      <div className="flex h-screen bg-[#0B1117] text-slate-100">
         <Sidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
           <Navbar />
