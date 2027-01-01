@@ -9,16 +9,19 @@ export default function Modul() {
       <ReactMarkdown 
         remarkPlugins={[remarkGfm]}
         components={{
-          h1: ({node, ...props}) => <h1 className="text-3xl font-bold text-gray-900 border-b pb-2 mb-4" {...props} />,
-          h2: ({node, ...props}) => <h2 className="text-2xl font-semibold text-gray-800 mt-6 mb-3" {...props} />,
-          p: ({node, ...props}) => <p className="text-gray-700 leading-relaxed mb-4" {...props} />,
+          h1: ({node, ...props}) => <h1 className="text-4xl font-extrabold text-gray-900 border-b pb-4 mb-8" {...props} />,
+          h2: ({node, ...props}) => <h2 className="text-3xl font-bold text-gray-800 mt-12 mb-6" {...props} />,
+          p: ({node, ...props}) => <p className="text-gray-700 leading-relaxed mb-6" {...props} />,
+          ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-6 space-y-2" {...props} />,
+          ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-6 space-y-2" {...props} />,
+          li: ({node, ...props}) => <li className="text-gray-700" {...props} />,
           code: ({node, inline, ...props}) => (
-            <code className={`${inline ? 'bg-gray-200 px-1 rounded' : 'block bg-gray-900 text-white p-4 rounded-lg overflow-x-auto my-4'}`} {...props} />
+            <code className={`${inline ? 'bg-gray-200 px-1 rounded font-mono' : 'block bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto my-8 font-mono'}`} {...props} />
           ),
-          blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-blue-500 pl-4 italic bg-blue-50 py-2 my-4" {...props} />,
-          table: ({node, ...props}) => <table className="min-w-full border-collapse border border-gray-300 my-4" {...props} />,
-          th: ({node, ...props}) => <th className="border border-gray-300 px-4 py-2 bg-gray-100" {...props} />,
-          td: ({node, ...props}) => <td className="border border-gray-300 px-4 py-2" {...props} />,
+          blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-blue-500 pl-6 italic bg-blue-50 py-4 my-8 text-gray-700" {...props} />,
+          table: ({node, ...props}) => <table className="min-w-full border-collapse border border-gray-300 my-8 shadow-sm" {...props} />,
+          th: ({node, ...props}) => <th className="border border-gray-300 px-6 py-3 bg-gray-100 text-left font-bold" {...props} />,
+          td: ({node, ...props}) => <td className="border border-gray-300 px-6 py-3" {...props} />,
         }}
       >
         {modulContent}

@@ -1,7 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import goalsData from '../data/goals-sistem.json';
 
 const Goals = () => {
+  const [checkedItems, setCheckedItems] = useState({});
+
+  useEffect(() => {
+    const saved = localStorage.getItem('kriteriaKelulusan');
+    if (saved) {
+      setCheckedItems(JSON.parse(saved));
+    }
+  }, []);
+
+  const toggleItem = (id) => {
+    const newState = { ...checkedItems, [id]: !checkedItems[id] };
+    setCheckedItems(newState);
+    localStorage.setItem('kriteriaKelulusan', JSON.stringify(newState));
+  };
+
   return (
     <div className="p-6">
       <h1 className="text-3xl font-bold mb-6 text-slate-900">{goalsData.meta.judul}</h1>
@@ -15,10 +30,24 @@ const Goals = () => {
             <p className="text-gray-700 mb-4">{level.deskripsi}</p>
             <div className="mb-4">
               <h4 className="font-medium text-gray-900 mb-1">Kriteria Kelulusan:</h4>
-              <ul className="list-disc list-inside text-gray-600 text-sm">
-                {level.kriteriaKelulusan.map((kriteria, idx) => (
-                  <li key={idx}>{kriteria}</li>
-                ))}
+              <ul className="text-gray-600 text-sm space-y-2">
+                {level.kriteriaKelulusan.map((kriteria, idx) => {
+                  const itemId = `${level.id}-${idx}`;
+                  return (
+                    <li key={idx} className="flex items-start">
+                      <input 
+                        type="checkbox" 
+                        id={itemId}
+                        checked={!!checkedItems[itemId]}
+                        onChange={() => toggleItem(itemId)}
+                        className="mt-1 mr-2"
+                      />
+                      <label htmlFor={itemId} className={`cursor-pointer ${checkedItems[itemId] ? 'line-through text-gray-400' : ''}`}>
+                        {kriteria}
+                      </label>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div className="flex justify-between items-center text-sm">
