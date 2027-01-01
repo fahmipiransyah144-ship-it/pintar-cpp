@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function Sidebar() {
   const menu = [
     { name: 'Beranda', path: '/' },
-    { name: 'Modul', path: '/modul' },
+    { name: 'Modul Belajar', path: '/modul' },
     { name: 'Latihan', path: '/latihan' },
     { name: 'Goals', path: '/goals' },
     { name: 'Glossary', path: '/glossary' },

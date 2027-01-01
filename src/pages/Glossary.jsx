@@ -2,7 +2,7 @@ import glossary from '../data/glossary.json';
 
 export default function Glossary() {
   return (
-    <div className="p-6">
+    <div className="p-6 text-left">
       <h2 className="text-3xl font-bold mb-4">Glosarium C++</h2>
       <div className="space-y-4">
         {glossary.istilah.map((item, index) => (

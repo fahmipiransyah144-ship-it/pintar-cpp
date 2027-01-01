@@ -4,6 +4,9 @@ import Sidebar from './components/Sidebar';
 import Home from './pages/Home';
 import Glossary from './pages/Glossary';
 import Latihan from './pages/Latihan';
+import Modul from './pages/Modul';
+import Goals from './pages/Goals';
+import CheatSheet from './pages/CheatSheet';
 
 function App() {
   return (
@@ -16,7 +19,10 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/glossary" element={<Glossary />} />
+              <Route path="/modul" element={<Modul />} />
               <Route path="/latihan" element={<Latihan />} />
+              <Route path="/goals" element={<Goals />} />
+              <Route path="/cheatsheet" element={<CheatSheet />} />
             </Routes>
           </main>
         </div>
@@ -26,4 +32,5 @@ function App() {
 }
 
 export default App;
+
 

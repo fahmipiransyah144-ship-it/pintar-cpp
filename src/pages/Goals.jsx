@@ -1,0 +1,35 @@
+import React from 'react';
+import goalsData from '../data/goals-sistem.json';
+
+const Goals = () => {
+  return (
+    <div className="p-6">
+      <h1 className="text-3xl font-bold mb-6 text-slate-900">{goalsData.meta.judul}</h1>
+      <p className="text-gray-600 mb-8 text-left">{goalsData.meta.catatan}</p>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+        {goalsData.levels.map((level) => (
+          <div key={level.id} className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+            <h2 className="text-xl font-semibold mb-1 text-slate-900">{level.nama}</h2>
+            <p className="text-sm text-gray-500 mb-3 italic">{level.subjudul}</p>
+            <p className="text-gray-700 mb-4">{level.deskripsi}</p>
+            <div className="mb-4">
+              <h4 className="font-medium text-gray-900 mb-1">Kriteria Kelulusan:</h4>
+              <ul className="list-disc list-inside text-gray-600 text-sm">
+                {level.kriteriaKelulusan.map((kriteria, idx) => (
+                  <li key={idx}>{kriteria}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex justify-between items-center text-sm">
+              <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">XP: {level.xpKelulusan}</span>
+              <span className="text-gray-600">Est: {level.estimasiJam} Jam</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Goals;
