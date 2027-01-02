@@ -12,4 +12,5 @@ Aplikasi web pembelajaran interaktif C++ untuk mahasiswa baru, dibangun mengguna
 ```bash
 npm install
 npm run dev
+coba ini kalo npm run dev gak bisa : npm.cmd run dev
 ```
