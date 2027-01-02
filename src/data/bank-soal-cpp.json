@@ -55,7 +55,7 @@
       "tipe": "output",
       "judul": "Pembagian integer",
       "kode": "#include <iostream>\nint main() {\n    std::cout << 5 / 2 << 5 % 2 << 5.0 / 2;\n}",
-      "jawaban": "122.5",
+      "jawaban": "212.5",
       "pembahasan": "5/2 = 2 (kedua operand integer → integer division), 5%2 = 1 (sisa), 5.0/2 = 2.5 (satu operand double → hasil desimal).",
       "kesulitan": "mudah",
       "xp": 10

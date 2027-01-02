@@ -14,9 +14,10 @@ export default function Latihan() {
                           soal.level.toString().includes(search.toLowerCase());
       const matchKesulitan = filterKesulitan === 'Semua' || soal.kesulitan === filterKesulitan.toLowerCase();
       const matchTipe = filterTipe === 'Semua' || 
-                       (filterTipe === 'Prediksi Output' && soal.tipe === 'output') ||
-                       (filterTipe === 'Koding' && soal.tipe === 'koding') ||
-                       (filterTipe === 'Spot the Bug' && soal.tipe === 'bug');
+                        (filterTipe === 'Prediksi Output' && soal.tipe === 'output') ||
+                        (filterTipe === 'Koding' && soal.tipe === 'koding') ||
+                        (filterTipe === 'Spot the Bug' && soal.tipe === 'spot_bug') ||
+                        (filterTipe === 'Pilihan Ganda' && soal.tipe === 'pilihan');
       return matchSearch && matchKesulitan && matchTipe;
     });
   }, [search, filterKesulitan, filterTipe]);
@@ -49,7 +50,7 @@ export default function Latihan() {
 
         <div className="flex flex-wrap gap-2 items-center">
           <span className="font-semibold text-slate-400 mr-2">Tipe:</span>
-          {['Semua', 'Prediksi Output', 'Koding', 'Spot the Bug'].map((t) => (
+          {['Semua', 'Prediksi Output', 'Koding', 'Spot the Bug', 'Pilihan Ganda'].map((t) => (
             <button
               key={t}
               onClick={() => setFilterTipe(t)}
@@ -78,7 +79,7 @@ export default function Latihan() {
                 </span>
               </div>
               <p className="text-sm text-slate-400 mb-2">Level: {soal.level} | XP: {soal.xp}</p>
-              <p className="text-sm text-slate-400">{soal.tipe === 'output' ? 'Tipe: Prediksi Output' : soal.tipe === 'koding' ? 'Tipe: Koding' : 'Tipe: Spot the Bug'}</p>
+              <p className="text-sm text-slate-400">{soal.tipe === 'output' ? 'Tipe: Prediksi Output' : soal.tipe === 'koding' ? 'Tipe: Koding' : soal.tipe === 'pilihan' ? 'Tipe: Pilihan Ganda' : 'Tipe: Spot the Bug'}</p>
             </div>
           ))}
         </div>
@@ -98,13 +99,22 @@ export default function Latihan() {
             
             <div className="mb-4 text-left">
               <h4 className="font-semibold text-slate-200">Pertanyaan/Deskripsi:</h4>
-              <p className="text-slate-300 whitespace-pre-line">{selectedSoal.deskripsi || 'Perhatikan cuplikan kode berikut:'}</p>
+              <p className="text-slate-300 whitespace-pre-line">{selectedSoal.deskripsi || selectedSoal.pertanyaan || 'Perhatikan cuplikan kode berikut:'}</p>
+              {selectedSoal.pilihan && (
+                <div className="mt-4 space-y-2">
+                  {selectedSoal.pilihan.map((p, i) => (
+                    <div key={i} className="bg-slate-800 p-3 rounded-lg text-slate-200">
+                      {String.fromCharCode(65 + i)}. {p}
+                    </div>
+                  ))}
+                </div>
+              )}
               {selectedSoal.kode && (
                 <pre className="bg-[#0B1117] border border-slate-800 p-4 rounded-xl mt-2 text-sm overflow-x-auto text-emerald-300 font-mono"><code>{selectedSoal.kode}</code></pre>
               )}
             </div>
 
-            {selectedSoal.testCases && (
+            {selectedSoal.testCases && !selectedSoal.pilihan && (
               <div className="mb-4 text-left">
                 <h4 className="font-semibold text-slate-200">Contoh Input/Output:</h4>
                 <div className="bg-[#0B1117] border border-slate-800 p-3 rounded-xl text-sm font-mono mt-1 text-emerald-300">

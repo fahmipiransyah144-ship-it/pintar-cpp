@@ -76,9 +76,21 @@ export default function Modul() {
             ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-6 space-y-2" {...props} />,
             ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-6 space-y-2" {...props} />,
             li: ({node, ...props}) => <li className="text-slate-300" {...props} />,
-            code: ({node, inline, ...props}) => (
-              <code className={`${inline ? 'bg-slate-800 px-1 rounded font-mono text-emerald-300' : 'block bg-[#0B1117] border border-slate-800 text-slate-100 p-6 rounded-lg overflow-x-auto my-8 font-mono'}`} {...props} />
-            ),
+            code: ({node, inline, className, children, ...props}) => {
+              const isInline = inline || !String(children).includes('\n');
+              return (
+                <code 
+                  className={isInline 
+                    ? 'bg-slate-800/80 text-emerald-300 px-1.5 py-0.5 rounded text-sm' 
+                    : 'block bg-[#0B1117] border border-slate-800 text-slate-100 p-6 rounded-lg overflow-x-auto my-8 font-mono'} 
+                  {...props}
+                >
+                  {children}
+                </code>
+              );
+            },
+            pre: ({node, ...props}) => <pre className="bg-[#0B1117] border border-slate-800 p-6 rounded-lg overflow-x-auto my-8" {...props} />,
+
             blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-emerald-400 pl-6 italic bg-[#111821] text-slate-300 py-4 my-8 rounded-r-xl" {...props} />,
             table: ({node, ...props}) => <table className="min-w-full border-collapse border border-slate-800 my-8 shadow-sm" {...props} />,
             th: ({node, ...props}) => <th className="border border-slate-800 px-6 py-3 bg-slate-900 text-left font-bold text-slate-100" {...props} />,
