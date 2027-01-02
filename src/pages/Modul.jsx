@@ -82,14 +82,14 @@ export default function Modul() {
                 <code 
                   className={isInline 
                     ? 'bg-slate-800/80 text-emerald-300 px-1.5 py-0.5 rounded text-sm' 
-                    : 'block bg-[#0B1117] border border-slate-800 text-slate-100 p-6 rounded-lg overflow-x-auto my-8 font-mono'} 
+                    : 'bg-[#0B1117] text-slate-100 font-mono'} 
                   {...props}
                 >
                   {children}
                 </code>
               );
             },
-            pre: ({node, ...props}) => <pre className="bg-[#0B1117] border border-slate-800 p-6 rounded-lg overflow-x-auto my-8" {...props} />,
+            pre: ({node, ...props}) => <pre className="bg-[#0B1117] border border-slate-800 rounded-xl p-4 overflow-x-auto my-8" {...props} />,
 
             blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-emerald-400 pl-6 italic bg-[#111821] text-slate-300 py-4 my-8 rounded-r-xl" {...props} />,
             table: ({node, ...props}) => <table className="min-w-full border-collapse border border-slate-800 my-8 shadow-sm" {...props} />,
