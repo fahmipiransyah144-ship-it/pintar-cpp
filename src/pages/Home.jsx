@@ -4,10 +4,13 @@ import { useNavigate } from 'react-router-dom';
 export default function Home() {
   const navigate = useNavigate();
   const [xp, setXp] = useState(0);
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
-    const savedXp = localStorage.getItem('user_xp') || 0;
+    const savedXp = localStorage.getItem('pintar_cpp_xp') || 0;
     setXp(parseInt(savedXp));
+    const savedStreak = localStorage.getItem('pintar_cpp_streak') || '0';
+    setStreak(parseInt(savedStreak));
   }, []);
 
   const level = Math.floor(xp / 100) + 1;
@@ -39,14 +42,14 @@ export default function Home() {
               Mulai Belajar →
             </button>
           </div>
-          <div className="bg-[#0B1117] border border-slate-800 rounded-xl p-4 font-mono text-xs w-full md:w-auto self-start whitespace-nowrap">
+          <pre className="bg-[#0B1117] border border-slate-800 rounded-xl p-4 font-mono text-xs w-full md:w-auto self-start whitespace-nowrap">
             <div className="text-slate-500 mb-2">// hello.cpp</div>
-            <div className="text-emerald-400">#include</div> <span className="text-amber-300">&lt;iostream&gt;</span><br/>
-            <div className="text-emerald-400">int</div> <span className="text-white">main</span>() {'{'}<br/>
+            <span className="text-emerald-400">#include &lt;iostream&gt;</span><br/>
+            <span className="text-emerald-400">int</span> <span className="text-white">main</span>() {'{'}<br/>
             &nbsp;&nbsp;<span className="text-white">std</span>::<span className="text-white">cout</span> &lt;&lt; <span className="text-emerald-300">"Halo, C++!"</span>;<br/>
             &nbsp;&nbsp;<span className="text-emerald-400">return</span> <span className="text-amber-300">0</span>;<br/>
             {'}'}
-          </div>
+          </pre>
         </div>
 
         {/* Kanan: XP & Streak */}
@@ -62,7 +65,7 @@ export default function Home() {
             <p className="text-[10px] text-slate-500 mt-2">{100 - progressPercent} XP lagi ke Level {level + 1}</p>
           </div>
           <div className="mt-6 text-sm text-slate-400 flex items-center gap-2">
-            <span>🔥</span> 4-hari streak
+            <span>🔥</span> {streak > 0 ? `${streak}-hari streak` : 'Mulai streak hari ini!'}
           </div>
         </div>
       </div>
