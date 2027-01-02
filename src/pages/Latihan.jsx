@@ -135,8 +135,10 @@ export default function Latihan() {
             {showJawaban && (
               <div className="bg-[#0B1117] p-4 rounded-xl border border-emerald-500/30 mb-4 text-left">
                 <h4 className="font-bold text-emerald-400">Jawaban:</h4>
-                <p className="text-slate-100 mb-2 font-mono">{selectedSoal.jawaban || selectedSoal.solusi}</p>
-                <p className="text-sm text-slate-300">{selectedSoal.pembahasan}</p>
+                <pre className="whitespace-pre-wrap overflow-x-auto bg-[#0B1117] border border-slate-800 rounded-xl p-4 font-mono text-sm">
+                  <code>{selectedSoal.jawaban || selectedSoal.solusi}</code>
+                </pre>
+                <p className="text-sm text-slate-300 mt-2">{selectedSoal.pembahasan}</p>
               </div>
             )}
 

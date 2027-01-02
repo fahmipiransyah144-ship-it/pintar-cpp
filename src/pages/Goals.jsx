@@ -65,7 +65,7 @@ const Goals = () => {
 
               <p className="text-slate-300 mb-4">{level.deskripsi}</p>
               <div className="mb-4">
-                <h4 className="font-medium text-slate-100 mb-1">Kriteria Kelulusan:</h4>
+                <h4 className="font-medium text-slate-100 mb-1">Selesaikan checklist kriteria di bawah ini untuk naik level dan mengumpulkan XP:</h4>
                 <ul className="text-slate-300 text-sm space-y-2">
                   {level.kriteriaKelulusan.map((kriteria, idx) => {
                     const itemId = `${level.id}-${idx}`;
